@@ -1,0 +1,20 @@
+---
+import type { GetStaticPaths } from "astro";
+import ArchivePanel from "@components/ArchivePanel.svelte";
+import I18nKey from "@i18n/i18nKey";
+import { getLocaleFromUrl, LOCALES } from "@i18n/locale";
+import { i18n } from "@i18n/translation";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getSortedPostsList } from "@utils/content-utils";
+
+export const getStaticPaths = (() => {
+	return LOCALES.map((lang) => ({ params: { lang } }));
+}) satisfies GetStaticPaths;
+
+const locale = getLocaleFromUrl(Astro.url);
+const sortedPostsList = await getSortedPostsList(locale);
+---
+
+<MainGridLayout title={i18n(I18nKey.archive, locale)}>
+    <ArchivePanel sortedPosts={sortedPostsList} locale={locale} client:only="svelte"></ArchivePanel>
+</MainGridLayout>
