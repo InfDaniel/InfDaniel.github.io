@@ -35,7 +35,8 @@ export async function GET(context: APIContext) {
 
 	return rss({
 		title: resolveLocalized(siteConfig.title, locale),
-		description: resolveLocalized(siteConfig.subtitle, locale) || "No description",
+		description:
+			resolveLocalized(siteConfig.subtitle, locale) || "No description",
 		site: context.site ?? "https://infdaniel.github.io/",
 		items: blog.map((post) => {
 			const content =

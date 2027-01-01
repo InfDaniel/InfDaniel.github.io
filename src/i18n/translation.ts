@@ -1,6 +1,5 @@
 import type { Locale } from "../types/config";
 import type I18nKey from "./i18nKey";
-import { getDefaultLocale, getLangCode } from "./locale";
 import { en } from "./languages/en";
 import { es } from "./languages/es";
 import { id } from "./languages/id";
@@ -11,6 +10,7 @@ import { tr } from "./languages/tr";
 import { vi } from "./languages/vi";
 import { zh_CN } from "./languages/zh_CN";
 import { zh_TW } from "./languages/zh_TW";
+import { getDefaultLocale, getLangCode } from "./locale";
 
 export type Translation = {
 	[K in I18nKey]: string;
@@ -44,6 +44,9 @@ export function getTranslation(lang: string): Translation {
 	return map[lang.toLowerCase()] || defaultTranslation;
 }
 
-export function i18n(key: I18nKey, locale: Locale = getDefaultLocale()): string {
+export function i18n(
+	key: I18nKey,
+	locale: Locale = getDefaultLocale(),
+): string {
 	return getTranslation(getLangCode(locale))[key];
 }

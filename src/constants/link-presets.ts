@@ -2,10 +2,7 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { LinkPreset, type Locale, type NavBarLink } from "@/types/config";
 
-export function getLinkPreset(
-	preset: LinkPreset,
-	locale: Locale,
-): NavBarLink {
+export function getLinkPreset(preset: LinkPreset, locale: Locale): NavBarLink {
 	switch (preset) {
 		case LinkPreset.Home:
 			return {

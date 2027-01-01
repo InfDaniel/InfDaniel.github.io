@@ -1,8 +1,8 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
-import type { Locale } from "@/types/config";
 import { getCategoryUrl } from "@utils/url-utils.ts";
+import type { Locale } from "@/types/config";
 
 function getFileName(id: string): string {
 	return id.split(/[\\/]/).pop()?.replace(/\.md$/i, "") ?? "";

@@ -1,11 +1,11 @@
 ---
-import type { GetStaticPaths } from "astro";
 import Pagination from "@components/control/Pagination.astro";
 import PostPage from "@components/PostPage.astro";
 import { PAGE_SIZE } from "@constants/constants";
 import { LOCALES } from "@i18n/locale";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { getSortedPosts } from "@utils/content-utils";
+import type { GetStaticPaths } from "astro";
 
 export const getStaticPaths = (async ({ paginate }) => {
 	const pages = [];

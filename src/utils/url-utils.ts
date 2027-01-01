@@ -55,7 +55,9 @@ export function getCategoryUrl(
 			i18n(I18nKey.uncategorized, locale).toLowerCase()
 	)
 		return url(`/${locale}/archive/?uncategorized=true`);
-	return url(`/${locale}/archive/?category=${encodeURIComponent(category.trim())}`);
+	return url(
+		`/${locale}/archive/?category=${encodeURIComponent(category.trim())}`,
+	);
 }
 
 /**
