@@ -1,11 +1,12 @@
 ---
-import type { GetStaticPaths } from "astro";
 import { getEntry, render } from "astro:content";
+import ContactCards from "@components/contact/ContactCards.astro";
 import Markdown from "@components/misc/Markdown.astro";
 import I18nKey from "@i18n/i18nKey";
 import { getLocaleFromUrl, LOCALES } from "@i18n/locale";
 import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
+import type { GetStaticPaths } from "astro";
 
 export const getStaticPaths = (() => {
 	return LOCALES.map((lang) => ({ params: { lang } }));
@@ -26,6 +27,7 @@ const { Content } = await render(aboutPost);
             <Markdown class="mt-2">
                 <Content />
             </Markdown>
+            <ContactCards />
         </div>
     </div>
 </MainGridLayout>

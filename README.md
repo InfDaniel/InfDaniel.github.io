@@ -65,6 +65,7 @@ lang: en # en.md 填 en，zh.md 填 zh
 ## ⚙️ 配置 / Configuration
 
 - 站点信息、导航、社交链接：`src/config.ts`
+- 联系邮箱：在 `src/config.ts` 的 `profileConfig.email` 中设置，会显示在侧边栏个人卡片和关于页的联系卡片中（留空则隐藏）
 - 站点地址与构建配置：`astro.config.mjs`
 - 关于页面：`src/content/spec/about/en.md`、`src/content/spec/about/zh.md`
 - 界面翻译：`src/i18n/languages/en.ts`、`src/i18n/languages/zh_CN.ts`

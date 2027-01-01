@@ -58,6 +58,8 @@ export type ProfileConfig = {
 	avatar?: string;
 	name: string;
 	bio?: LocalizedString;
+	/** Contact email, shown in the sidebar profile and on the About page. Omit to hide. */
+	email?: string;
 	links: {
 		name: string;
 		url: string;

@@ -3,6 +3,7 @@ import { Icon } from "astro-icon/components";
 import { profileConfig } from "../../config";
 import { getLocaleFromUrl, resolveLocalized } from "../../i18n/locale";
 import { getLocaleAboutUrl } from "../../utils/url-utils";
+import EmailChip from "../contact/EmailChip.astro";
 import ImageWrapper from "../misc/ImageWrapper.astro";
 
 const config = profileConfig;
@@ -37,6 +38,7 @@ const bio = resolveLocalized(config.bio, locale);
                 {config.links[0].name}
             </a>}
         </div>
+        <EmailChip />
     </div>
 </div>
 

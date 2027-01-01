@@ -1,0 +1,92 @@
+---
+import CopyButton from "@components/contact/CopyButton.astro";
+import { Icon } from "astro-icon/components";
+import { profileConfig } from "@/config";
+import { getLocaleFromUrl, resolveLocalized } from "@/i18n/locale";
+import type { LocalizedString } from "@/types/config";
+
+const locale = getLocaleFromUrl(Astro.url);
+const t = (s: LocalizedString) => resolveLocalized(s, locale);
+const email = profileConfig.email;
+---
+{
+	email && (
+		<div class="email-chip mx-auto mt-2 flex h-10 w-fit max-w-full items-center gap-2.5 rounded-lg pl-1.5 pr-1">
+			<span class="email-chip-icon" aria-hidden="true">
+				<Icon name="material-symbols:mail-outline-rounded" class="icon-idle text-[1.15rem]" />
+				<Icon name="material-symbols:mail-rounded" class="icon-active text-[1.15rem]" />
+			</span>
+			<a
+				href={`mailto:${email}`}
+				title={t({ en: "Send an email", zh: "发送邮件" })}
+				class="min-w-0 truncate font-mono text-[0.8125rem] font-medium tracking-tight text-75 transition hover:text-[var(--primary)]"
+			>
+				{email}
+			</a>
+			<CopyButton
+				value={email}
+				label={t({ en: "Copy email address", zh: "复制邮箱地址" })}
+				copiedLabel={t({ en: "Copied!", zh: "已复制！" })}
+				class="h-7 w-7 rounded-full text-50 hover:bg-[var(--btn-regular-bg-hover)] hover:text-[var(--primary)]"
+			/>
+		</div>
+	)
+}
+
+<style is:global>
+	.email-chip {
+		background: var(--btn-regular-bg);
+		border: 1px solid transparent;
+		transition:
+			transform 0.3s ease,
+			border-color 0.3s ease,
+			box-shadow 0.3s ease,
+			background-color 0.3s ease;
+	}
+	.email-chip:hover {
+		background: var(--btn-regular-bg-hover);
+		border-color: color-mix(in oklch, var(--primary) 45%, transparent);
+		box-shadow: 0 6px 16px -6px color-mix(in oklch, var(--primary) 50%, transparent);
+		transform: translateY(-1px);
+	}
+	.email-chip-icon {
+		display: grid;
+		place-items: center;
+		width: 1.75rem;
+		height: 1.75rem;
+		border-radius: 0.55rem;
+		background: color-mix(in oklch, var(--primary) 14%, transparent);
+		color: var(--primary);
+		transition:
+			transform 0.3s ease,
+			background-color 0.3s ease;
+	}
+	.email-chip-icon > * {
+		grid-area: 1 / 1;
+		transition: opacity 0.25s ease;
+	}
+	.email-chip-icon .icon-active {
+		opacity: 0;
+	}
+	.email-chip:hover .email-chip-icon {
+		transform: scale(1.12) rotate(-6deg);
+		background: color-mix(in oklch, var(--primary) 24%, transparent);
+	}
+	.email-chip:hover .email-chip-icon .icon-idle {
+		opacity: 0;
+	}
+	.email-chip:hover .email-chip-icon .icon-active {
+		opacity: 1;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.email-chip,
+		.email-chip-icon,
+		.email-chip-icon > * {
+			transition: none;
+		}
+		.email-chip:hover,
+		.email-chip:hover .email-chip-icon {
+			transform: none;
+		}
+	}
+</style>

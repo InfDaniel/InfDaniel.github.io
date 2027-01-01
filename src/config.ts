@@ -65,6 +65,7 @@ export const profileConfig: ProfileConfig = {
 		en: "Hi, I'm Infinite Daniel. Welcome to my blog!",
 		zh: "你好，我是 Infinite Daniel，欢迎来到我的博客！",
 	},
+	email: "infdaniel@163.com", // Contact email shown in the sidebar profile and on the About page
 	links: [
 		{
 			name: "GitHub",

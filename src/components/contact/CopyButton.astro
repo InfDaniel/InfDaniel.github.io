@@ -1,0 +1,161 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+	/** Text written to the clipboard when clicked. */
+	value: string;
+	/** Accessible label of the button in its idle state. */
+	label: string;
+	/** Label shown (and announced) after a successful copy. */
+	copiedLabel: string;
+	/** `icon` renders a square icon button with a tooltip; `pill` renders a small labelled button. */
+	variant?: "icon" | "pill";
+	class?: string;
+}
+
+const {
+	value,
+	label,
+	copiedLabel,
+	variant = "icon",
+	class: className,
+} = Astro.props;
+---
+<button
+	type="button"
+	class:list={[
+		"email-copy-btn group relative inline-flex items-center justify-center transition active:scale-90",
+		variant === "icon" && "w-8",
+		variant === "pill" && "gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold",
+		className,
+	]}
+	data-copy-value={value}
+	data-label={label}
+	data-copied-label={copiedLabel}
+	aria-label={label}
+	title={label}
+>
+	<span class="stack text-[1rem]">
+		<Icon name="material-symbols:content-copy-rounded" class="copy-icon" />
+		<Icon name="material-symbols:check-rounded" class="copied-icon" />
+	</span>
+	{
+		variant === "pill" && (
+			<span class="stack">
+				<span class="copy-text">{label}</span>
+				<span class="copied-text">{copiedLabel}</span>
+			</span>
+		)
+	}
+	{
+		variant === "icon" && (
+			<span class="tooltip" aria-hidden="true">
+				{copiedLabel}
+			</span>
+		)
+	}
+</button>
+
+<style is:global>
+	/* Both states share one grid cell so the button never changes size when it flips. */
+	.email-copy-btn .stack {
+		display: grid;
+		place-items: center;
+	}
+	.email-copy-btn .stack > * {
+		grid-area: 1 / 1;
+		transition:
+			opacity 0.2s ease,
+			transform 0.2s ease,
+			color 0.2s ease;
+	}
+	.email-copy-btn .copied-icon,
+	.email-copy-btn .copied-text {
+		opacity: 0;
+		transform: scale(0.6);
+	}
+	.email-copy-btn[data-copied] .copy-icon,
+	.email-copy-btn[data-copied] .copy-text {
+		opacity: 0;
+		transform: scale(0.6);
+	}
+	.email-copy-btn[data-copied] .copied-icon,
+	.email-copy-btn[data-copied] .copied-text {
+		opacity: 1;
+		transform: scale(1);
+		color: var(--primary);
+	}
+	/* Tinted fill while the confirmation shows; the `button` prefix keeps it above Tailwind's hover utilities. */
+	button.email-copy-btn[data-copied] {
+		background: color-mix(in oklch, var(--primary) 14%, transparent);
+	}
+
+	.email-copy-btn .tooltip {
+		position: absolute;
+		bottom: calc(100% + 0.375rem);
+		left: 50%;
+		transform: translate(-50%, 0.25rem);
+		padding: 0.2rem 0.55rem;
+		border-radius: 0.5rem;
+		font-size: 0.7rem;
+		font-weight: 700;
+		white-space: nowrap;
+		pointer-events: none;
+		background: rgb(0 0 0 / 0.8);
+		color: #fff;
+		opacity: 0;
+		transition:
+			opacity 0.2s ease,
+			transform 0.2s ease;
+	}
+	.dark .email-copy-btn .tooltip {
+		background: rgb(255 255 255 / 0.92);
+		color: #000;
+	}
+	.email-copy-btn[data-copied] .tooltip {
+		opacity: 1;
+		transform: translate(-50%, 0);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.email-copy-btn .stack > *,
+		.email-copy-btn .tooltip {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	// Clicks are delegated and the listener is bound once, so it survives Swup navigations.
+	if (!document.documentElement.dataset.emailCopyBound) {
+		document.documentElement.dataset.emailCopyBound = "true";
+		document.addEventListener("click", (event) => {
+			const target = event.target as Element | null;
+			const button = target?.closest<HTMLElement>(".email-copy-btn");
+			if (!button || !navigator.clipboard) {
+				return;
+			}
+			navigator.clipboard
+				.writeText(button.dataset.copyValue ?? "")
+				.then(() => {
+					button.setAttribute("data-copied", "");
+					button.setAttribute(
+						"aria-label",
+						button.dataset.copiedLabel ?? "",
+					);
+					clearTimeout(Number(button.dataset.copiedTimer));
+					button.dataset.copiedTimer = String(
+						setTimeout(() => {
+							button.removeAttribute("data-copied");
+							button.setAttribute(
+								"aria-label",
+								button.dataset.label ?? "",
+							);
+						}, 1600),
+					);
+				}, () => {
+					// Without a user gesture the browser may deny the write; show no feedback then.
+				});
+		});
+	}
+</script>
