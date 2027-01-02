@@ -32,7 +32,7 @@ export const siteConfig: SiteConfig = {
 		},
 	},
 	toc: {
-		enable: true, // Display the table of contents on the right side of the post
+		enable: true, // Pin the table of contents in the left sidebar on posts with headings
 		depth: 2, // Maximum heading depth to show in the table, from 1 to 3
 	},
 	favicon: [

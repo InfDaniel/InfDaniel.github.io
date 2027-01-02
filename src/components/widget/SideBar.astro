@@ -1,22 +1,39 @@
 ---
 import type { MarkdownHeading } from "astro";
+import { siteConfig } from "../../config";
+import { getLocaleFromUrl } from "../../i18n/locale";
 import Categories from "./Categories.astro";
 import Profile from "./Profile.astro";
 import Tag from "./Tags.astro";
+import TOC from "./TOC.astro";
+import WidgetLayout from "./WidgetLayout.astro";
 
 interface Props {
 	class?: string;
 	headings?: MarkdownHeading[];
 }
 
-const className = Astro.props.class;
+const { class: className, headings = [] } = Astro.props;
+const showToc = siteConfig.toc.enable && headings.length > 0;
+const tocTitle =
+	getLocaleFromUrl(Astro.url) === "zh" ? "文章目录" : "Table of Contents";
 ---
 <div id="sidebar" class:list={[className, "w-full"]}>
     <div class="flex flex-col w-full gap-4 mb-4">
         <Profile></Profile>
     </div>
-    <div id="sidebar-sticky" class="transition-all duration-700 flex flex-col w-full gap-4 top-4 sticky top-4">
+    <div id="sidebar-sticky" class="transition-all duration-700 flex flex-col w-full gap-4 sticky top-4">
         <Categories class="onload-animation" style="animation-delay: 150ms"></Categories>
         <Tag class="onload-animation" style="animation-delay: 200ms"></Tag>
+    </div>
+    <!-- Swup replaces #toc on every visit, including pages without headings. -->
+    <div id="toc" class:list={["hidden transition-swup-fade", { "lg:block sticky top-4 mt-4": showToc }]}>
+        {showToc && (
+            <WidgetLayout id="toc-content" name={tocTitle} class="block">
+                <nav aria-label={tocTitle}>
+                    <TOC headings={headings} />
+                </nav>
+            </WidgetLayout>
+        )}
     </div>
 </div>
